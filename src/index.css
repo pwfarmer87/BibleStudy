@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Gentium Book Plus', Georgia, Cambria, 'Times New Roman', serif;
+  }
+
+  body {
+    @apply bg-scripture-50 text-scripture-900;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .verse-text {
+    @apply leading-relaxed text-lg;
+  }
+
+  .verse-number {
+    @apply text-scripture-500 text-sm font-bold mr-1 align-super;
+  }
+
+  .strongs-link {
+    @apply text-accent-greek cursor-pointer hover:underline;
+  }
+
+  .strongs-link-hebrew {
+    @apply text-accent-hebrew cursor-pointer hover:underline;
+  }
+
+  .panel {
+    @apply bg-white rounded-lg shadow-md border border-scripture-200;
+  }
+
+  .panel-header {
+    @apply px-4 py-3 border-b border-scripture-200 bg-scripture-100 rounded-t-lg;
+  }
+
+  .panel-content {
+    @apply p-4 overflow-auto;
+  }
+
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-scripture-600 text-white hover:bg-scripture-700;
+  }
+
+  .btn-secondary {
+    @apply bg-scripture-100 text-scripture-700 hover:bg-scripture-200;
+  }
+
+  .select-input {
+    @apply px-3 py-2 rounded-md border border-scripture-300 bg-white text-scripture-800
+           focus:outline-none focus:ring-2 focus:ring-scripture-500 focus:border-transparent;
+  }
+
+  .interlinear-word {
+    @apply inline-flex flex-col items-center mx-1 p-2 rounded hover:bg-scripture-100 cursor-pointer;
+  }
+
+  .interlinear-original {
+    @apply text-xl font-medium;
+  }
+
+  .interlinear-original-hebrew {
+    @apply text-2xl font-medium text-accent-hebrew;
+    direction: rtl;
+  }
+
+  .interlinear-original-greek {
+    @apply text-xl font-medium text-accent-greek;
+  }
+
+  .interlinear-transliteration {
+    @apply text-sm text-scripture-600 italic;
+  }
+
+  .interlinear-strongs {
+    @apply text-xs text-scripture-500;
+  }
+
+  .interlinear-english {
+    @apply text-sm text-scripture-800;
+  }
+
+  .commentary-content {
+    @apply prose prose-scripture max-w-none;
+  }
+
+  .commentary-content h2 {
+    @apply text-xl font-bold text-scripture-800 mt-6 mb-3;
+  }
+
+  .commentary-content h3 {
+    @apply text-lg font-semibold text-scripture-700 mt-4 mb-2;
+  }
+
+  .commentary-content p {
+    @apply mb-3 leading-relaxed;
+  }
+
+  .commentary-content strong {
+    @apply text-scripture-800;
+  }
+
+  .lexicon-entry {
+    @apply bg-white rounded-lg p-4 border border-scripture-200;
+  }
+
+  .lexicon-word {
+    @apply text-3xl font-medium mb-2;
+  }
+
+  .lexicon-word-hebrew {
+    @apply text-accent-hebrew;
+    direction: rtl;
+  }
+
+  .lexicon-word-greek {
+    @apply text-accent-greek;
+  }
+
+  .search-result {
+    @apply p-3 border-b border-scripture-100 hover:bg-scripture-50 cursor-pointer;
+  }
+
+  .search-highlight {
+    @apply bg-yellow-200;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-scripture-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-scripture-400 rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-scripture-500;
+  }
+}
+
+/* Hebrew text styling */
+.hebrew-text {
+  direction: rtl;
+  font-family: 'SBL Hebrew', 'Ezra SIL', serif;
+}
+
+/* Greek text styling */
+.greek-text {
+  font-family: 'SBL Greek', 'Gentium Book Plus', serif;
+}
