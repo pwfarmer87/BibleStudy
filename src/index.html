@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Bible Study</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Bible Study</h1>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="books">Books</button>
+        <button class="tab-btn" data-tab="search">Search</button>
+        <button class="tab-btn" data-tab="notes">Notes</button>
+        <button class="tab-btn" data-tab="bookmarks">Bookmarks</button>
+      </div>
+
+      <!-- Books Panel -->
+      <div class="tab-panel active" id="books-panel">
+        <div class="testament-section">
+          <h3 class="testament-title" data-testament="old">Old Testament</h3>
+          <div class="books-list" id="old-testament-books"></div>
+        </div>
+        <div class="testament-section">
+          <h3 class="testament-title" data-testament="new">New Testament</h3>
+          <div class="books-list" id="new-testament-books"></div>
+        </div>
+      </div>
+
+      <!-- Search Panel -->
+      <div class="tab-panel" id="search-panel">
+        <div class="search-container">
+          <input type="text" id="search-input" placeholder="Search the Bible...">
+          <button id="search-btn">Search</button>
+        </div>
+        <div class="search-options">
+          <label>
+            <input type="checkbox" id="search-case-sensitive"> Case sensitive
+          </label>
+          <label>
+            <input type="checkbox" id="search-whole-word"> Whole word
+          </label>
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+
+      <!-- Notes Panel -->
+      <div class="tab-panel" id="notes-panel">
+        <button id="add-note-btn" class="add-btn">+ New Note</button>
+        <div id="notes-list" class="notes-list"></div>
+      </div>
+
+      <!-- Bookmarks Panel -->
+      <div class="tab-panel" id="bookmarks-panel">
+        <div id="bookmarks-list" class="bookmarks-list"></div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Chapter Navigation -->
+      <div class="chapter-nav">
+        <button id="prev-chapter" class="nav-btn" title="Previous Chapter">&larr; Previous</button>
+        <div class="current-location">
+          <select id="book-select"></select>
+          <select id="chapter-select"></select>
+        </div>
+        <button id="next-chapter" class="nav-btn" title="Next Chapter">Next &rarr;</button>
+      </div>
+
+      <!-- Reading Area -->
+      <div class="reading-area">
+        <div id="chapter-title" class="chapter-title">Select a Book</div>
+        <div id="verses-container" class="verses-container">
+          <p class="welcome-message">
+            Welcome to Bible Study! Select a book from the sidebar to begin reading.
+          </p>
+        </div>
+      </div>
+
+      <!-- Verse Actions (shown on verse selection) -->
+      <div id="verse-actions" class="verse-actions hidden">
+        <button id="action-bookmark" title="Bookmark">Bookmark</button>
+        <button id="action-highlight" title="Highlight">Highlight</button>
+        <button id="action-note" title="Add Note">Add Note</button>
+        <button id="action-copy" title="Copy">Copy</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Note Modal -->
+  <div id="note-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="note-modal-title">New Note</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="note-title" placeholder="Note title">
+        <div id="note-reference" class="note-reference"></div>
+        <textarea id="note-content" placeholder="Write your note here..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button id="note-cancel" class="btn-secondary">Cancel</button>
+        <button id="note-save" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Modal -->
+  <div id="about-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>About Bible Study</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Bible Study</strong> v1.0.0</p>
+        <p>A simple desktop application for reading and studying the Bible.</p>
+        <p>Features:</p>
+        <ul>
+          <li>Read the complete Bible (KJV)</li>
+          <li>Search across all books</li>
+          <li>Add personal notes</li>
+          <li>Bookmark favorite verses</li>
+          <li>Highlight important passages</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
